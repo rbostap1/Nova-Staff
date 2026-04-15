@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Nova Staff</title>
+  </head>
+  <body>
+    <div id="staffHud" class="hud hidden">
+      <div class="hud-header">
+        <div>
+          <div class="hud-label">Online Staff</div>
+          <div class="hud-subtitle">Members available right now</div>
+        </div>
+        <button id="closeHud" class="icon-button" aria-label="Close staff list">×</button>
+      </div>
+      <div id="staffList" class="staff-list"></div>
+    </div>
+
+    <div id="reportModal" class="modal hidden">
+      <div class="modal-shell">
+        <div class="modal-header">
+          <div>
+            <div class="modal-title">Incident Report</div>
+            <div class="modal-subtitle">Send bugs, incidents, or staff concerns directly to Discord</div>
+          </div>
+          <button id="closeReport" class="icon-button" aria-label="Close report form">×</button>
+        </div>
+
+        <form id="reportForm" class="report-form">
+          <label>
+            <span>Category</span>
+            <select id="reportCategory" required></select>
+          </label>
+
+          <label>
+            <span>Title</span>
+            <input id="reportTitle" type="text" maxlength="120" placeholder="Short summary" required />
+          </label>
+
+          <label>
+            <span>Details</span>
+            <textarea id="reportDetails" rows="6" maxlength="1500" placeholder="Explain what happened" required></textarea>
+          </label>
+
+          <div class="form-actions">
+            <div id="reportStatus" class="report-status"></div>
+            <button type="submit" class="submit-button">Send report</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
